@@ -1,0 +1,33 @@
+# Umbral 32 · Cruce Juanita / La Lechería (prototipo)
+Escena independiente de Jasper. WASD camina, flechas izquierda/derecha giran. Sin conexión durante el juego. No sustituye la edición de Unity ni la web.
+
+- Trazado, cruces peatonales, paradas y cierres: © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright). Pavimentos, modelo de señaletica, ancho de marcas, fachadas, sombras y alturas urbanas son aproximaciones.
+- Huellas complementarias: Microsoft Global ML Building Footprints, CDLA Permissive 2.0 (https://github.com/microsoft/GlobalMLBuildingFootprints).
+- Relieve SRTM courtesy of the U.S. Geological Survey, servido por Mapzen Terrain Tiles / AWS Open Data (https://registry.opendata.aws/terrain-tiles/), tesela S34W071. Se conserva la escala vertical en el horizonte y se utiliza solo la pendiente media alrededor del cruce. No mide los detalles de las calles.
+- Materiales Poly Haven CC0: asphalt_track, concrete_pavement, painted_plaster_wall, roof_tiles_14 y grass_path_3 (https://polyhaven.com/license).
+- El monumento es una silueta simplificada de altura documentada por la Municipalidad de Puente Alto, no un escaneo.
+- Sin colisiones de edificios ni carga dinámica en este paseo. No incluye fotos del lugar ni una réplica de sus fachadas.
+
+## Referencia local añadida
+Reconstrucción visual de los dos locales del lado oriental de Avenida Juanita.
+[El Otro Lado · Así es Av. Juanita, 6:24–6:35](https://www.youtube.com/watch?v=JCKc3QA3QSQ&t=384s):
+local amarillo La Esquina, San José con frente blanco/verde, reja, chapas, bandejón, postes azul/rojo, cableado y palmeras. Las proporciones verticales, postes y detalle de los rótulos se interpretaron visualmente, no son mediciones ni un escaneo. No se incluye ningún fotograma ni textura de la grabación.
+
+## Viaje multiescala (prototipo local)
+1. En Juanita: WASD para caminar, flechas para girar y una pulsación de **Espacio** o del botón de salto para saltar; dos pulsaciones rápidas para despegar.
+2. En el planeta: flechas para girar alrededor; W acerca, S aleja. W hasta el marcador turquesa con Chile al centro vuelve a Juanita; al alejarte con S pasas al sistema solar.
+3. Sistema solar: flechas orbitan la vista; mantener S hasta salir llega al cielo de catálogo. En ese cielo, mantener W vuelve al sistema. No se utilizan enlaces ni otra aplicación.
+4. Las escenas se cargan al cruzar de escala. No es una transición física continua ni son distancias de viaje reales.
+
+- Tierra: Blue Marble, Reto Stöckli/NASA Goddard Space Flight Center (https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/).
+- Luna: LROC WAC, NASA/GSFC/Arizona State University, distribuido por NASA SVS (https://svs.gsfc.nasa.gov/4720/).
+- Sistema solar: NASA/JPL Solar System Dynamics (https://ssd.jpl.nasa.gov/planets/approx_pos.html). Posiciones aproximadas con fecha fija 2026-12-19, usando el baricentro Tierra-Luna. Anillos, tamaños y escala de distancia de la vista son ilustrativos.
+- Cielo: NASA SVS Deep Star Maps 2020, Ernie Wright, a partir de Hipparcos-2, Tycho-2 y ESA Gaia DR2 (https://svs.gsfc.nasa.gov/4851/). Es un panorama de catálogo, no un universo 3D navegado estrella a estrella.
+- El globo cubre la Tierra desde arriba. Por ahora solo Juanita tiene paseo a pie; no hay escaneo mundial de calles.
+
+## Puerto visual desde Unity
+La superficie inicial es una exportación de las mallas originales de la sesión Unity, con UV y materiales, junto al panorama capturado de su cielo Poly Haven. La iluminación se ajustó para Jasper: no es idéntica píxel a píxel. Esta versión exporta una instantánea de los nueve sectores del encuadre; no migra el administrador original de tiles de Unity, ni sus colisiones, ni los cuatro capítulos. Conserva el recorrido ascendente a la Tierra y el espacio mediante Espacio, W/S y las flechas.
+
+
+## Port de iluminación, 19 de diciembre
+La captura de Unity contiene 136 mallas, 37 materiales y 21.916 triángulos. Jasper usa el cielo reproyectado sin juntas y la luz de atardecer de Unity, ajustada al motor. Es una reconstrucción del cruce y no un escaneo. Tierra Viva permanece independiente.

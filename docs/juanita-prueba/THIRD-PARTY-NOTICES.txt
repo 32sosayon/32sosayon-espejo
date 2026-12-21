@@ -1,0 +1,40 @@
+Third-party software in this game
+
+Each library below keeps its own licence; its text is in licenses/<library>-LICENSE.
+
+basisu: Basis Universal, version 2.50 (v2_50), Apache-2.0; its encoder's bundled tinyexr BSD-3-Clause, qoi and tinydds MIT, miniz MIT, jpgd public domain (LICENSES/) (licenses/basisu-LICENSE). Used for: ETC1S / UASTC / UASTC HDR encoding of web textures, UASTC to ETC2/EAC, .exr reading (editor); the transcoder of web textures (web games, editor)
+bcdec: bcdec, version main at 80859ed3b7af, MIT or Unlicense (licenses/bcdec-LICENSE). Used for: BC1-BC7 CPU decoding: the fallback when a GPU cannot sample a cooked BC format, editor previews
+box2d: Box2D, version 3.1.0, MIT (licenses/box2d-LICENSE). Used for: 2D physics
+clipper2: Clipper2 (Angus Johnson), version 2.0.1 (Clipper2_2.0.1), the C++ library CPP/Clipper2Lib only, BSL-1.0 (licenses/clipper2-LICENSE). Used for: polygon union of the tilemap colliders; Title Art's polygon offsets and unions of outlines (face weight, plate closing, stroke outlines)
+dav1d: dav1d, version 1.5.4, BSD-2-Clause (licenses/dav1d-LICENSE). Used for: AV1 decoding (engine/core/media/Av1Decoder), C and the x86-64/aarch64/armv7 asm
+earcut: earcut.hpp (Mapbox), version 2.2.4 (v2.2.4), ISC (licenses/earcut-LICENSE). Used for: triangulating the caps, bevel bands and inflate cells of 3D titles (S86)
+ffmpeg-headers: FFmpeg public headers, version 4.4.5, 5.1.6, 6.1.2, 7.1.1, 8.0, LGPL-2.1-or-later (licenses/ffmpeg-headers-LICENSE). Used for: declarations only: the Linux video backend, in the Linux editor and every Linux game, is compiled against these headers and loads the system's FFmpeg libraries with dlopen (no FFmpeg library is linked or shipped)
+glslang: glslang, version 15.1.0, BSD-3-Clause and the others LICENSE.txt lists (licenses/glslang-LICENSE). Used for: GLSL to SPIR-V in the shader compiler
+harfbuzz: HarfBuzz, version 14.3.0, Old MIT (licenses/harfbuzz-LICENSE). Used for: text shaping; font subsetting (editor)
+joltphysics: Jolt Physics, version 5.2.0, MIT (licenses/joltphysics-LICENSE). Used for: 3D physics
+json: JSON for Modern C++, version 3.11.3, MIT (licenses/json-LICENSE). Used for: JSON reading and writing
+lexbor: lexbor, version 3.1.0 (master at f4cbbcd91359, no release tag yet), HTML5 parsing of .html documents (engine/core/htmlui/compat/html/HtmlParser) (licenses/lexbor-LICENSE). Used for: 
+libwebm: libwebm, version 1.0.0.32 (mkvparser), BSD-3-Clause, plus Google's WebM patent grant (licenses/libwebm-LICENSE). Used for: WebM/Matroska demuxing (VideoDemuxer)
+lua: Lua, version 5.4.7, MIT (licenses/lua-LICENSE). Used for: the scripting runtime
+luabridge3: LuaBridge3, version 3.0.1, with the size changes of docs/specs/S34-player-size.md D6 (marked "JasperEngine (S34"), MIT (licenses/luabridge3-LICENSE). Used for: the C++ bindings of the Lua API
+lucide: Lucide icons, version 1.53.0 (b56741cf30c0), ISC; the icons derived from Feather (listed in LICENSE) MIT (licenses/lucide-LICENSE). Used for: built-in data-lucide icons of HTML documents
+lunasvg: LunaSVG, version 3.5.0 (cf3594d5232e), SVG (RmlUi's SVG plugin, .svg textures) (licenses/lunasvg-LICENSE). Used for: 
+meshoptimizer: meshoptimizer, version 1.3, MIT (licenses/meshoptimizer-LICENSE). Used for: mesh LODs and optimisation
+monocypher: Monocypher (Loup Vaillant, Michael Savage, Fabio Scotoni), version 4.0.3 (release tarball; monocypher.c and the optional Ed25519 file, unchanged), BSD-2-Clause or CC0-1.0 (licenses/monocypher-LICENSE). Used for: content bundles: Ed25519 signatures (verification in games, signing in the editor), the XChaCha20 content cipher and keyed BLAKE2b derivations
+msdfgen: msdfgen, version 1.13.0 (master at 1c106ed81178), core/ only; local change: core/base.h includes the hand-written msdfgen-config.h, MIT (licenses/msdfgen-LICENSE). Used for: the HTML UI's MTSDF glyph atlas (scaling text, GPU text effects)
+opus: libopus, version 1.6.1 (decoder sources), BSD-3-Clause (with the codec's patent licences referenced in COPYING) (licenses/opus-LICENSE). Used for: Opus audio of videos (OpusAudioDecoder)
+recastnavigation: recastnavigation (Recast, Detour, DetourCrowd, DetourTileCache, DebugUtils), version 1.6.0 (v1.6.0, 6dc1667f5803), zlib (licenses/recastnavigation-LICENSE). Used for: navigation meshes, path queries, crowds and carving obstacles (engine/core/navigation/); games built with JASPERENGINE_NAVIGATION off leave it out
+rmlui: RmlUi, version 6.3 (ba95ffe8bfb6), JasperEngine's fork, MIT (licenses/rmlui-LICENSE). Used for: the HTML/CSS UI
+sheenbidi: SheenBidi, version 3.0, Apache-2.0 (licenses/sheenbidi-LICENSE). Used for: the Unicode bidirectional algorithm
+sokol: sokol, version upstream master, with local changes (git history), zlib (licenses/sokol-LICENSE). Used for: graphics (sokol_gfx: GL, GLES3/WebGL2, Metal, D3D11, Vulkan), time, logging
+soloud: SoLoud, version 202002 (SOLOUD_VERSION), zlib/libpng (its bundled parts as listed in LICENSE) (licenses/soloud-LICENSE). Used for: audio (Ogg Vorbis through its bundled stb_vorbis 1.22, public domain or MIT as in the file)
+spirv-cross: SPIRV-Cross, version vendored (git history), Apache-2.0 (licenses/spirv-cross-LICENSE). Used for: SPIR-V to GLSL, HLSL and MSL in the shader compiler
+stb: stb, version stb_image 2.30, stb_truetype 1.26, stb_image_write, stb_image_resize2, stb_rect_pack, MIT or public domain (licenses/stb-LICENSE). Used for: image decoding and encoding, font rasterisation
+thorvg: ThorVG, version 1.2.0 (caa5af1167d7), Lottie (<lottie>), CPU renderer (licenses/thorvg-LICENSE). Used for: 
+tinygltf: tinygltf, version 2.x, with the buffer changes of docs/specs/S53-model-import-cook.md R1 (marked "JasperEngine patch"), MIT (licenses/tinygltf-LICENSE). Used for: glTF model loading
+tinyobjloader: tinyobjloader, version 2.0, MIT (licenses/tinyobjloader-LICENSE). Used for: OBJ model loading
+tinyxml2: TinyXML-2, version 10.0.0, zlib (licenses/tinyxml2-LICENSE). Used for: XML (tilemaps, sprite sheets)
+transvoxel: Transvoxel, version 51a494f03c5b, MIT (licenses/transvoxel-LICENSE). Used for: the regular and transition cell tables of the Voxel Volume mesher (left out of a player without the voxel module)
+xxhash: xxHash, version 0.8.2 (Zstandard 1.5.7's copy), BSD (dual BSD / GPLv2) (licenses/xxhash-LICENSE). Used for: content hashes of shared GPU buffers and mesh LOD keys (XXH3)
+zstd: Zstandard, version 1.5.7, BSD-3-Clause (licenses/zstd-LICENSE). Used for: the supercompression of cooked KTX2 textures: the decoder in games, the encoder in the editor's cook
+CORTAO: occluder lookup table, MIT, Copyright (c) 2026 Daniel Isheden (licenses/CORTAO-LICENSE.txt).

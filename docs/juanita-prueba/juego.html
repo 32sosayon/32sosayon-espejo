@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Player shell adapted from JasperEngine © Eduardo Doria and contributors; MIT. -->
+<html lang="es-CL">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101924"><meta name="robots" content="noindex">
+<link rel="icon" href="motor32.svg" type="image/svg+xml"><title>Juanita · Mirador de Niebla · Motor 32</title>
+<style>
+:root{color-scheme:dark;background:#101924;color:#f4f7fa;font:15px system-ui;--line:#385366}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;overscroll-behavior:none}
+#game{height:100vh;height:100dvh;min-height:292px;max-width:2048px;margin:auto;display:flex;flex-direction:column}
+#top,#controls{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+#top{display:flex;gap:9px;align-items:center;min-height:42px;padding-top:env(safe-area-inset-top)}
+#top a{color:#aff4df;text-decoration:none}#top .scene-icon{display:grid;place-content:center;flex:none;min-width:44px;min-height:42px;padding:3px;border-radius:9px;background:#283246}#top .scene-icon svg{display:block;width:27px;height:23px}#top strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#quality,#top a{padding:7px 6px}#quality{border-radius:8px;background:#223646;border:1px solid var(--line);color:inherit}
+#stage{flex:1;min-height:90px;position:relative;overflow:hidden;background:#172835}
+#vehicle32{position:absolute;z-index:7;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));border:1px solid #b9f3d799;background:#0b2e22ed;color:#fff;border-radius:14px;padding:8px 14px;min-height:44px;font:inherit;touch-action:manipulation}#vehicle32[hidden]{display:none}
+#canvas{position:absolute;inset:0;display:block;width:100%;height:100%;transform-origin:top left;outline:none;touch-action:none}
+#loading{position:absolute;inset:0;background:#102332e8;display:grid;place-content:center;text-align:center;gap:9px;pointer-events:none;padding:12px}
+#loading[hidden]{display:none}#loading img{margin:auto;width:84px;height:84px}
+#status{display:block;max-width:34ch}#status[data-failed]{color:#ffb8ac}
+#controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom));touch-action:none}
+#controls button{border:1px solid var(--line);min-width:44px;min-height:46px;border-radius:9px;background:#253b4b;color:inherit;font:700 17px system-ui;user-select:none;-webkit-user-select:none;touch-action:none;padding:4px 8px}
+#controls button[data-held]{background:#19846b;border-color:#72e8ce}
+#controls button:disabled{opacity:.52}#controls button:focus-visible{outline:2px solid #a1f3db}
+#controls .launch{font-size:13px;flex:0 1 auto}
+#controls .keys{display:flex;gap:4px}
+#help{font-size:13px;max-height:125px;overflow:auto;margin:.5em max(12px,env(safe-area-inset-left));color:#c8dae5}#help a{color:#aff4df}
+#j32error{color:#ffcebd;margin:4px 10px}
+@media (max-width:365px){#top{font-size:13px}#controls{gap:4px}#controls .keys{gap:2px}#controls button{min-width:42px;padding:2px}#controls .launch{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+#gyro32,#salto{border:1px solid var(--line);color:inherit;background:#223646;border-radius:8px;padding:7px 8px;min-height:40px}#gyro32[aria-pressed=true]{background:#186664}
+#toque32{pointer-events:none;position:absolute;z-index:5;top:0;left:8px;right:8px;width:max-content;max-width:calc(100% - 16px);padding:5px 8px;border-radius:8px;background:#0c1727b8;color:#f0f7fc;font:12px system-ui}
+#marcha32{width:62px;height:62px;position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%);border:2px solid #e4f6ff83;border-radius:50%;background:#0c172749;display:grid;place-items:center}
+#marcha32[hidden]{display:none}
+#marcha32-punto{width:22px;height:22px;border-radius:50%;background:#aeece0c9}
+#top{gap:6px}#top strong{min-width:0}#help summary{padding:5px 0;cursor:pointer}#stage{touch-action:none}
+#mirador32{position:absolute;z-index:3;top:9px;right:9px;max-width:min(84%,30ch);background:#122923da;color:#f3fff9;border:1px solid #5fae96;border-radius:8px;padding:.5em .7em;pointer-events:none;font-size:clamp(12px,2.5vw,15px)}
+#mirador32[hidden],#salto-directo32[hidden]{display:none}
+#salto-directo32{position:absolute;z-index:8;right:14px;bottom:64px;min-width:44px;min-height:44px;color:#e1f9ef;background:#112d26;border:1px solid #77cbb1;border-radius:50%;display:none;touch-action:manipulation}
+@media (pointer:coarse){#salto-directo32:not([hidden]){display:inline-grid;place-items:center}}
+</style>
+</head>
+<body>
+<main id="game">
+<header id="top"><a href="/" aria-label="Volver a Pulso">← Pulso</a><strong>Avenida Juanita · Motor 32</strong><a class="scene-icon" href="/jugar/saturno-jasper/" aria-label="Abrir Saturno sobre el agua" title="Saturno sobre el agua"><svg viewBox="0 0 28 24" aria-hidden="true"><circle cx="14" cy="12" r="7" fill="#e9ad73"/><ellipse cx="14" cy="12" rx="13" ry="4" transform="rotate(-24 14 12)" fill="none" stroke="#ffe0a8" stroke-width="1.5"/></svg></a><button id="gyro32" type="button" aria-pressed="false" aria-label="Activar giroscopio">Giro</button><button id="quality" type="button" aria-label="Cambiar calidad">Auto</button></header>
+<div id="stage"><aside id="mirador32" data-phase="0" role="status" aria-live="polite">Sigue derecho al oriente hasta la pasarela iluminada.</aside><button id="salto-directo32" type="button" aria-label="Saltar; dos toques rápidos para despegar">↑</button><button id="vehicle32" type="button" hidden>Subir al auto</button><p id="toque32">Toca para caminar · Arrastra para mirar</p><div id="marcha32" hidden aria-hidden="true"><i id="marcha32-punto"></i></div><canvas id="canvas" width="960" height="600" tabindex="0" aria-label="Vista 3D de Avenida Juanita"></canvas>
+<div id="loading" role="status"><img src="motor32.svg" alt="Motor 32"><span id="status" aria-live="polite">Cargando Avenida Juanita…</span></div>
+<noscript><p>Activa JavaScript para iniciar el juego.</p></noscript></div>
+<p id="j32error" hidden role="alert">El 3D no pudo iniciar. Necesita WebGL 2; vuelve a abrir la escena en Chrome o Firefox actualizado.</p>
+<details id="help"><summary>Explorar y créditos</summary><p>Mirador de Niebla es una extensión ficticia original. No forma parte de la reconstrucción cartográfica real. Acceso a pie y sin pantallas de carga.</p><p>Fluido limita resolución y carga. En este navegador, la escena y el motor se guardan para la siguiente visita si el almacenamiento está permitido.</p><p>Toque breve: un paso. Mantén el lado izquierdo para caminar; arrastra a los lados o hacia atrás para cambiar la dirección. Inclina el teléfono con Giro, o arrastra el lado derecho para mirar. En PC: WASD y flechas; Shift para correr; Espacio salta o dos pulsaciones rápidas despegan.</p><button id="salto" type="button">Saltar · dos toques para despegar</button>
+<p>Reconstrucción aproximada, no escaneo. Cartografía <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>; cielo y materiales Poly Haven CC0; modelos de órbita NASA y JPL. <a href="creditos.txt">Créditos y recursos</a> · <a href="THIRD-PARTY-NOTICES.txt">Licencias de software</a>.</p></details>
+</main>
+<script src="juanita-fluido32.js?v=juanita-gzip-v3"></script>
+<script src="mirador-ui.js?v=a1ba7da7a777"></script>
+<script src="salto-ui32.js?v=a1ba7da7a777"></script>
+<script src="player-loader-fluido32.js?v=juanita-gzip-v1" data-st="jasperengine-player-st.js?v=m32-db78c1fdd7df" data-pack="content.jpak?v=a1ba7da7a777" data-manifest="content-manifest.json?v=a1ba7da7a777" data-pack-revision="a1ba7da7a777" data-wasm-gzip="motor32.wasm.gz?v=juanita-gzip-v1"></script>
+</body></html>
