@@ -1,0 +1,75 @@
+/* New front door. The existing scenery and workspace are still the page's background. */
+#mesa:has(#portada-pulso32):not(:has(.ventana:not([hidden]))){touch-action:pan-y}
+#portada-pulso32{
+ --paper:#f8f1df;--faded:#c2c8bc;--line:#d3ecdf34;--deep:#101c19;--mint:#d9f79e;
+ position:absolute;z-index:72;inset:clamp(10px,5.8vh,66px) auto auto max(15px,env(safe-area-inset-left));
+ width:min(880px,calc(100% - 32px));max-height:calc(100% - 24px);max-height:calc(100% - clamp(21px,6.5vh,72px));overflow:auto;
+ color:var(--paper);background:#101a17c9;border:1px solid var(--line);border-radius:22px;
+ font:400 15px/1.4 system-ui,sans-serif;backdrop-filter:blur(12px);box-shadow:0 19px 80px #06131066;text-align:left;touch-action:pan-y;scrollbar-width:thin
+}
+body:has(#ventanas .ventana:not([hidden])) #portada-pulso32,body:has(#apps:not([hidden])) #portada-pulso32,body:fullscreen #portada-pulso32{display:none}
+#portada-pulso32 *{box-sizing:border-box}#portada-pulso32 p,#portada-pulso32 h1,#portada-pulso32 h2{margin:0}
+.pulso32-top{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.pulso32-mark{font-size:13px;font-weight:750;letter-spacing:.01em;white-space:nowrap}.pulso32-mark span{color:var(--mint)}
+.pulso32-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}.pulso32-tools button,.pulso32-links button,.pulso32-explore{
+ appearance:none;background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:9px;min-height:42px;padding:7px 11px;font:650 13px/1.2 system-ui;cursor:pointer
+}
+.pulso32-tools button:hover,.pulso32-links button:hover,.pulso32-explore:hover{background:#d9f79e19;border-color:#d9f79e6e}
+#portada-pulso32 #acompanantes32{position:static!important;inset:auto!important;margin:0;z-index:auto;font:inherit;max-width:none}
+#portada-pulso32 #accesos-acompanantes32{gap:5px;align-items:center}
+#portada-pulso32 #accesos-acompanantes32 a{min-width:36px;min-height:39px;width:36px;padding:3px;margin:0;background:transparent;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center}
+#portada-pulso32 #accesos-acompanantes32 img{width:27px;height:29px;max-height:29px;object-fit:contain}
+#portada-pulso32 #accesos-acompanantes32 a:hover{background:#d9f79e19;border-color:#d9f79e6e}
+.pulso32-hero{display:grid;grid-template-columns:minmax(250px,.88fr) minmax(0,1.12fr);align-items:stretch;min-height:240px;list-style:none}
+.pulso32-info{padding:clamp(17px,3vw,32px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.pulso32-eyebrow{font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+#portada-pulso32 h1{font-size:clamp(33px,5.3vw,62px);font-weight:770;letter-spacing:-.075em;line-height:.96;text-wrap:balance}
+#portada-pulso32 .pulso32-summary{color:var(--faded);font-size:14px;line-height:1.4;max-width:38ch}
+.pulso32-links{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.pulso32-links .pulso32-play{background:var(--mint);color:#202b14;border-color:var(--mint);font-weight:780}.pulso32-links .pulso32-play:hover{background:#eaffb7}
+.pulso32-visual{position:relative;min-width:0;isolation:isolate;min-height:225px;overflow:hidden;background:#182826}
+.pulso32-visual img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;inset:0;display:block}
+.pulso32-visual::after{content:'';position:absolute;pointer-events:none;inset:0;background:linear-gradient(90deg,#101a17a8,transparent 25%),linear-gradient(0deg,#101a17ad,transparent 36%)}
+.pulso32-visual small{position:absolute;z-index:1;bottom:10px;right:13px;color:#fff8dc;text-shadow:0 1px 3px #101613;font-size:11px}
+.pulso32-rutas{border-top:1px solid var(--line);padding:11px 15px 13px}
+.pulso32-rutas h2{font-size:12px;font-weight:720;margin:0 0 8px!important;letter-spacing:.08em;color:var(--faded);text-transform:uppercase}
+.pulso32-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pulso32-grid button{
+ display:grid;grid-template-columns:53px minmax(0,1fr);text-align:left;align-items:center;gap:9px;
+ padding:6px;background:#2b38325e;border:1px solid var(--line);border-radius:10px;color:var(--paper);
+ min-width:0;min-height:59px;cursor:pointer;font:inherit;touch-action:manipulation
+}
+.pulso32-grid button:hover,.pulso32-grid button:focus-visible{background:#35453c;border-color:#d9f79e7f}
+.pulso32-grid button img{width:53px;height:43px;border-radius:5px;object-fit:cover;background:#1a2922}
+.pulso32-grid b,.pulso32-grid small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pulso32-grid b{font-size:13px;line-height:1.24}.pulso32-grid small{color:var(--faded);font-size:11px;margin-top:3px}
+#portada-pulso32[data-plegado] :is(.pulso32-rutas,.pulso32-hero){display:none}
+#portada-pulso32[data-plegado]{width:min(440px,calc(100% - 24px))}
+#portada-pulso32 :focus-visible,#tipos-app32 :focus-visible{outline:2px solid #e8fba9;outline-offset:3px}
+#tipos-app32{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 4px}
+#tipos-app32 button{appearance:none;font:650 12px system-ui;cursor:pointer;min-height:38px;padding:5px 11px;border-radius:9px;border:1px solid #a2c4b577;background:#132b2899;color:#f1f6ea}
+#tipos-app32 button[aria-pressed=true]{background:#d9f79e;color:#172419;border-color:#d9f79e}
+#lugar32{isolation:isolate}
+body:has(#portada-pulso32) #novedad-juanita32{display:none}
+@media(max-width:670px){
+ #portada-pulso32{inset:7px auto auto max(8px,env(safe-area-inset-left));width:calc(100% - 16px);max-height:calc(100% - 14px);border-radius:14px}
+ .pulso32-top{padding:5px 8px;gap:4px}.pulso32-tools{gap:4px}.pulso32-tools button,.pulso32-links button{font-size:12px;padding:6px 8px;min-height:39px}
+ .pulso32-mark{font-size:11px}.pulso32-hero{display:flex;flex-direction:column-reverse;min-height:0}
+ .pulso32-visual{min-height:clamp(84px,19dvh,170px)}.pulso32-visual::after{background:linear-gradient(0deg,#101a17cf,transparent 45%)}.pulso32-info{padding:13px 12px;gap:7px}
+ #portada-pulso32 h1{font-size:clamp(28px,9vw,45px);text-wrap:initial}#portada-pulso32 .pulso32-summary{font-size:13px}
+ .pulso32-links{margin-top:2px}.pulso32-rutas{padding:8px}
+ .pulso32-grid{gap:4px}.pulso32-grid button{padding:5px;grid-template-columns:minmax(0,1fr);gap:4px}.pulso32-grid button img{width:100%;height:30px}
+ .pulso32-grid b{font-size:11px}.pulso32-grid small{font-size:10px}
+ #portada-pulso32 #accesos-acompanantes32 a{min-width:31px;min-height:36px;width:31px}#portada-pulso32 #accesos-acompanantes32 img{width:24px;height:27px}
+}
+@media(max-height:445px) and (orientation:landscape){
+ #portada-pulso32{inset:9px auto auto 10px;width:min(745px,calc(100% - 24px))}.pulso32-hero{display:grid;grid-template-columns:minmax(210px,.9fr) minmax(0,1.1fr);min-height:133px}.pulso32-info{padding:10px}.pulso32-visual{min-height:130px}#portada-pulso32 h1{font-size:33px}.pulso32-rutas{padding-top:6px}.pulso32-grid button{grid-template-columns:36px minmax(0,1fr)}.pulso32-grid button img{height:32px;width:36px}
+}
+@media(max-width:670px){
+ body>header{gap:6px;padding:0 8px}
+ body>header .marca{white-space:nowrap}
+ body>header .marca small{display:none}
+ body>header #menu{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+ body>header #menu button{flex:none;white-space:nowrap}
+ body>header #hora{white-space:nowrap;font-size:11px;flex:none}
+}
